@@ -17,7 +17,9 @@ const rewriteRootAliases = {
   name: 'noutube-rewrite-root-aliases',
   enforce: 'pre' as const,
   transform(code: string, id: string) {
-    if (!id.startsWith(rootDir) || id.includes('node_modules')) {
+    const idNorm = id.replace(/\\/g, '/')
+    const rootNorm = rootDir.replace(/\\/g, '/')
+    if (!idNorm.startsWith(rootNorm) || idNorm.includes('node_modules')) {
       return
     }
     return code.replaceAll("'@/", "'noutube-root/").replaceAll('"@/', '"noutube-root/')
