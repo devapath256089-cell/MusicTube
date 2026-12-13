@@ -1,8 +1,8 @@
-# <img src="desktop/icon.png" align="top" height="44"> MusicTube
+﻿# <img src="desktop/icon.png" align="top" height="44"> MusicTube
 
-Android app for YouTube and YouTube Music — no ads, background play, library management without login.
+Android app for YouTube and YouTube Music â€” no ads, background play, library management without login.
 
-Download APK from [GitHub Releases](https://github.com/multi-test1/MusicTube/releases/latest).
+Download APK from [GitHub Releases](https://github.com/devapath256089-cell/MusicTube/releases/latest).
 
 ## Features
 

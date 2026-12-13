@@ -1,4 +1,4 @@
-import { BrowserWindow } from 'electron'
+﻿import { BrowserWindow } from 'electron'
 import { toggleInterception } from './intercept'
 
 export async function openLoginWindow() {
@@ -14,5 +14,5 @@ export async function openLoginWindow() {
     },
   })
   await win.loadURL('https://www.youtube.com')
-  win.setTitle('After login, close this window and reload/restart NouTube')
+  win.setTitle('After login, close this window and reload/restart Music Tube')
 }

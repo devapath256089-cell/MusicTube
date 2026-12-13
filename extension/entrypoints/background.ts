@@ -1,4 +1,4 @@
-import { defineBackground } from 'wxt/utils/define-background'
+﻿import { defineBackground } from 'wxt/utils/define-background'
 import { browser } from 'wxt/browser'
 import { feederLoop } from '@/lib/feeder'
 import { addBookmarkFromUrl, FEED_ALARM, handle, start, SYNC_ALARM, syncNow } from '../lib/app/background-core'
@@ -37,7 +37,7 @@ export default defineBackground(() => {
   browser.runtime.onInstalled.addListener(() => {
     browser.contextMenus.create({
       id: ADD_VIDEO_BOOKMARK_MENU,
-      title: 'Save to NouTube',
+      title: 'Save to Music Tube',
       contexts: ['link'],
       documentUrlPatterns: YOUTUBE_MATCHES,
       targetUrlPatterns: SAVE_BOOKMARK_LINK_MATCHES,
@@ -52,7 +52,7 @@ export default defineBackground(() => {
       .then(() => addBookmarkFromUrl(info.linkUrl!))
       .then((result) => {
         if (tab?.id != null) {
-          return showBookmarkResult(tab.id, result === 'already-saved' ? '=' : '✓', result === 'already-saved' ? '#71717a' : '#16a34a')
+          return showBookmarkResult(tab.id, result === 'already-saved' ? '=' : 'âœ“', result === 'already-saved' ? '#71717a' : '#16a34a')
         }
       })
       .catch((error) => {

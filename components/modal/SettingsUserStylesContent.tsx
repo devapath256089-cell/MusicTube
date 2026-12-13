@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Alert, Platform, Pressable, ScrollView, Switch, TextInput, View } from 'react-native'
 import MaterialIcons from '@react-native-vector-icons/material-icons'
 import { getDocumentAsync } from 'expo-document-picker'
@@ -650,7 +650,7 @@ export const SettingsUserStylesContent = () => {
                     multiline
                     scrollEnabled
                     onChangeText={(js) => setScriptDraft((value) => (value ? { ...value, js } : value))}
-                    placeholder={`document.title = 'noutube'`}
+                    placeholder={`document.title = 'music tube'`}
                     placeholderTextColor={tw('zinc-500')}
                     style={{
                       height: 300,
@@ -794,7 +794,7 @@ export const SettingsUserStylesContent = () => {
                   onFocus={() => setCodeFocused(true)}
                   onBlur={() => setCodeFocused(false)}
                   onChangeText={(js) => setScriptDraft((value) => (value ? { ...value, js } : value))}
-                  placeholder={`document.title = 'noutube'`}
+                  placeholder={`document.title = 'music tube'`}
                   placeholderTextColor={tw('zinc-500')}
                   style={{
                     textAlignVertical: 'top',

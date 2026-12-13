@@ -1,11 +1,11 @@
-{
+﻿{
   "name": "noutube-desktop",
-  "productName": "NouTube",
+  "productName": "Music Tube",
   "version": "0.3.1",
   "description": "YouTube and YouTube Music in a single app",
   "main": "./out/main/index.js",
-  "author": "Nonbili Inc.",
-  "homepage": "https://github.com/nonbili/NouTube",
+  "author": "Shaka",
+  "homepage": "https://github.com/devapath256089-cell/MusicTube",
   "scripts": {
     "preinstall": "touch ../node_modules/noutube",
     "format": "prettier --write .",

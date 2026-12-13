@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Alert, View } from 'react-native'
 import { NouText } from '../NouText'
 import { Image } from 'expo-image'
@@ -178,7 +178,7 @@ export const SettingsModalTabSync = () => {
                   href="https://noutube.inks.page/auth/app"
                   target="_blank"
                 >
-                  Login NouTube
+                  Login Music Tube
                 </NouLink>
               </View>
             </View>

@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, View, useColorScheme } from 'react-native'
+﻿import { Pressable, ScrollView, View, useColorScheme } from 'react-native'
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from 'react'
 import { clsx, isWeb, nIf } from '@/lib/utils'
 import { useValue } from '@legendapp/state/react'
@@ -27,7 +27,7 @@ import { SettingsUserStylesContent } from './SettingsUserStylesContent'
 import { SettingsBlocklistContent } from './SettingsBlocklistContent'
 import { useTwColor } from '@/lib/theme'
 
-const repo = 'https://github.com/multi-test1/MusicTube'
+const repo = 'https://github.com/devapath256089-cell/MusicTube'
 const donateLinks: { label: string; detail: string; url: string }[] = []
 export const surfaceCls =
   'overflow-hidden rounded-[24px] bg-white dark:bg-zinc-900'
@@ -378,7 +378,7 @@ export const SettingsTree = forwardRef<
           <View className="gap-6">
             <View className="rounded-[28px] bg-white dark:bg-zinc-900 px-5 py-5">
               <NouText className="text-[11px] uppercase tracking-[0.18em] text-zinc-600 dark:text-zinc-500">
-                NouTube
+                Music Tube
               </NouText>
               <NouText className="mt-2 text-xl font-semibold tracking-tight">v{version}</NouText>
             </View>
@@ -400,7 +400,7 @@ export const SettingsTree = forwardRef<
 
             <SettingsSection label={t('about.code')}>
               <View className={surfaceCls}>
-                <SettingsExternalRow title="GitHub" detail="github.com/multi-test1/MusicTube" href={repo} icon="code" isLast />
+                <SettingsExternalRow title="GitHub" detail="github.com/devapath256089-cell/MusicTube" href={repo} icon="code" isLast />
               </View>
             </SettingsSection>
           </View>

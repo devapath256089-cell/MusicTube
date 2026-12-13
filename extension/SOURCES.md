@@ -1,6 +1,6 @@
-# Building NouTube from the sources zip
+﻿# Building Music Tube from the sources zip
 
-The extension shares code with the NouTube app, so the sources zip is rooted at
+The extension shares code with the Music Tube app, so the sources zip is rooted at
 the repository root rather than at `extension/`.
 
 Requirements: [Bun](https://bun.sh) 1.3 or newer, on Linux, macOS or Windows.

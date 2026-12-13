@@ -1,4 +1,4 @@
-import { ActivityIndicator, Platform, Pressable, Switch, TextInput, View, useColorScheme } from 'react-native'
+﻿import { ActivityIndicator, Platform, Pressable, Switch, TextInput, View, useColorScheme } from 'react-native'
 import { useEffect, useRef, useState } from 'react'
 import { useLocales } from 'expo-localization'
 import { clsx, isAndroid, isIos, isWeb, nIf } from '@/lib/utils'
@@ -636,7 +636,7 @@ export const SettingsYouTubeContent = () => {
                   items={ZOOM_PRESETS.map((zoom) => ({
                     label: `${zoom}%`,
                     handler: () => settings$.defaultZoom.set(zoom),
-                    metaLabel: settings.defaultZoom === zoom ? '✓' : undefined,
+                    metaLabel: settings.defaultZoom === zoom ? 'âœ“' : undefined,
                   }))}
                 />
               </View>
@@ -667,14 +667,14 @@ export const SettingsYouTubeContent = () => {
                   items={[
                     {
                       label: t('menus.off'),
-                      metaLabel: settings.translateComments ? undefined : '✓',
+                      metaLabel: settings.translateComments ? undefined : 'âœ“',
                       handler: () => settings$.translateComments.set(false),
                     },
                     { kind: 'separator', label: '', handler: () => {} },
                     ...translationLanguageMenuItems.map(({ language, metaLabel }) => ({
                       label: translationLanguageLabel(language, effectiveLanguage),
                       metaLabel:
-                        settings.translateComments && settings.translationTargetLanguage === language ? '✓' : metaLabel,
+                        settings.translateComments && settings.translationTargetLanguage === language ? 'âœ“' : metaLabel,
                       handler: () => settings$.assign({ translationTargetLanguage: language, translateComments: true }),
                     })),
                   ]}
@@ -717,12 +717,12 @@ export const SettingsAppearanceContent = () => {
     {
       label: `${t('settings.language.system')} (${toLanguageLabel(systemLanguage)})`,
       handler: () => settings$.setLanguage(null),
-      metaLabel: isSystemLanguageSelected ? '✓' : undefined,
+      metaLabel: isSystemLanguageSelected ? 'âœ“' : undefined,
     },
     ...supportedI18nLanguages.map((language) => ({
       label: toLanguageLabel(language),
       handler: () => settings$.setLanguage(language),
-      metaLabel: settings.language === language ? '✓' : undefined,
+      metaLabel: settings.language === language ? 'âœ“' : undefined,
     })),
   ]
 
@@ -1124,7 +1124,7 @@ export const SettingsTransferContent: React.FC<{
   }
 
   const onClickExportList = async () => {
-    const filename = `NouTube_bookmarks_${Date.now()}.csv`
+    const filename = `MusicTube_bookmarks_${Date.now()}.csv`
     await saveFile(filename, exportBookmarksCsv())
   }
 
@@ -1190,7 +1190,7 @@ export const SettingsTransferContent: React.FC<{
               total += await importCsv(text, file.name)
             }
             if (total === 0) {
-              showToast("Nothing recognized in zip — make sure it's a YouTube Takeout export")
+              showToast("Nothing recognized in zip â€” make sure it's a YouTube Takeout export")
             }
           } else {
             const response = await fetch(asset.uri)
@@ -1222,7 +1222,7 @@ export const SettingsTransferContent: React.FC<{
         <View className={surfaceCls}>
           <SettingsActionRow
             label={t('settings.importList')}
-            description="Plain text, copied links, or a NouTube CSV export"
+            description="Plain text, copied links, or a Music Tube CSV export"
             icon="playlist-add"
             onPress={() => {
               void onClickImportList()

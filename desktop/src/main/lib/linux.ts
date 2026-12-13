@@ -1,11 +1,11 @@
-import { platform, is } from '@electron-toolkit/utils'
+﻿import { platform, is } from '@electron-toolkit/utils'
 import childProcess from 'child_process'
 import fs from 'fs/promises'
 import os from 'os'
 import path from 'path'
 
 const templateDesktopFile = (exec: string, icon: string) => `[Desktop Entry]
-Name=NouTube
+Name=Music Tube
 Exec=${exec} %u
 Type=Application
 Categories=AudioVideo;Network;Utility;
