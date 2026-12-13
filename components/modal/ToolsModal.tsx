@@ -19,6 +19,25 @@ import { useTwColor } from '@/lib/theme'
 
 type Phase = 'idle' | 'loading' | 'choosing' | 'error'
 
+// Turns a SAF tree URI (content://...tree/primary%3ADownload%2FMusicTube) into a
+// short readable label like "/Download/MusicTube"; passes anything else through.
+const describePath = (path: string) => {
+  if (!path) return ''
+  try {
+    const decoded = decodeURIComponent(path)
+    const treeMatch = decoded.match(/\/tree\/(.+)$/)
+    if (treeMatch) {
+      const parts = decodeURIComponent(treeMatch[1]).split(':')
+      const relative = parts[parts.length - 1] || parts[0] || ''
+      return relative ? `/${relative}` : decoded
+    }
+    if (decoded.startsWith('file://')) return decoded.slice('file://'.length)
+    return decoded
+  } catch {
+    return path
+  }
+}
+
 export const ToolsModal = () => {
   const tw = useTwColor()
   const toolsModalOpen = useValue(ui$.toolsModalOpen)
@@ -194,7 +213,7 @@ export const ToolsModal = () => {
               }}
             >
               <NouText className="flex-1 text-sm text-zinc-700 dark:text-zinc-300" numberOfLines={1}>
-                {effectiveDownloadPath || t('modals.downloadsFolder')}
+                {describePath(effectiveDownloadPath) || t('modals.downloadsFolder')}
               </NouText>
               <NouText className="text-xs text-zinc-400 dark:text-zinc-500">{t('buttons.browse')}</NouText>
             </Pressable>
@@ -299,7 +318,9 @@ export const ToolsModal = () => {
                         <View className="flex-1 shrink flex-row items-center gap-2 mr-auto">
                           <MaterialIcons name="check-circle" size={18} color={isDark ? '#86efac' : '#16a34a'} />
                           <NouText className="flex-1 text-xs text-zinc-500 dark:text-zinc-400" numberOfLines={2}>
-                            {isAndroid ? 'Saved to the Downloads folder' : t('modals.downloadComplete')}
+                            {isAndroid
+                              ? t('modals.savedToFolder', downloadPath ? `Saved to ${describePath(downloadPath)}` : 'Saved to the Downloads folder')
+                              : t('modals.downloadComplete')}
                           </NouText>
                         </View>
                         {!!d.savedPath && (

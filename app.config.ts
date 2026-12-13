@@ -41,7 +41,7 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
       adaptiveIcon: {
         foregroundImage: './assets/images/adaptive-icon.png',
         monochromeImage: './assets/images/monochrome-icon.png',
-        backgroundColor: '#ffffff',
+        backgroundColor: '#E5252C',
       },
       predictiveBackGestureEnabled: false,
       package: 'jp.nonbili.noutube',
